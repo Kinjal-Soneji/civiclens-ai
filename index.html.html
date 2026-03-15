@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CivicLens AI — Know Your Rights</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0c0f1a;
+  --bg2:#111527;
+  --bg3:#161b30;
+  --panel:#1a2035;
+  --panel2:#1f2640;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --gold:#c9973a;
+  --gold2:#e8b857;
+  --gold3:#f5d285;
+  --gold-dim:rgba(201,151,58,0.15);
+  --teal:#1fa882;
+  --teal-dim:rgba(31,168,130,0.12);
+  --red:#c94a4a;
+  --red-dim:rgba(201,74,74,0.12);
+  --blue:#4a90c9;
+  --blue-dim:rgba(74,144,201,0.12);
+  --text:#e8e6e0;
+  --text2:#9a9890;
+  --text3:#5c5a55;
+  --r:14px;--rs:9px;
+}
+
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.6;
+}
+
+/* ── ANIMATED BACKGROUND ── */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 800px 500px at 10% 20%, rgba(201,151,58,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 600px at 90% 80%, rgba(31,168,130,0.03) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 400px at 50% 50%, rgba(74,144,201,0.02) 0%, transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── HEADER ── */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(12,15,26,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 2.5rem;
+  height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-shield{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(201,151,58,0.3);
+}
+.brand-shield svg{width:20px;height:20px;}
+.brand-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:600;
+  color:var(--text);letter-spacing:0.3px;
+}
+.brand-name em{color:var(--gold);font-style:normal;}
+.header-right{display:flex;align-items:center;gap:10px;}
+.badge{
+  padding:5px 13px;border-radius:20px;
+  font-size:11px;font-weight:500;letter-spacing:0.4px;
+  border:1px solid;
+}
+.badge-gold{background:var(--gold-dim);border-color:rgba(201,151,58,0.3);color:var(--gold2);}
+.badge-dim{background:rgba(255,255,255,0.04);border-color:var(--border2);color:var(--text2);}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  padding:5rem 2.5rem 4rem;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;
+  bottom:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0.4;
+}
+.hero-label{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:20px;
+  background:var(--gold-dim);border:1px solid rgba(201,151,58,0.25);
+  font-size:11px;font-weight:500;color:var(--gold2);letter-spacing:1.2px;
+  text-transform:uppercase;margin-bottom:2rem;
+}
+.hero-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold2);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,6vw,68px);
+  font-weight:600;line-height:1.05;
+  color:var(--text);margin-bottom:1.25rem;
+  letter-spacing:-1px;
+}
+.hero-h1 em{
+  color:var(--gold);font-style:italic;
+  display:block;
+}
+.hero-p{
+  font-size:16px;color:var(--text2);
+  max-width:540px;margin:0 auto 2.5rem;
+  font-weight:300;line-height:1.75;
+}
+.hero-stats{
+  display:flex;justify-content:center;gap:0;
+  max-width:600px;margin:0 auto;
+  border:1px solid var(--border2);border-radius:var(--r);
+  overflow:hidden;background:var(--panel);
+}
+.hstat{
+  flex:1;padding:1.25rem 1rem;text-align:center;
+  border-right:1px solid var(--border);
+}
+.hstat:last-child{border-right:none;}
+.hstat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:600;color:var(--gold);
+  display:block;line-height:1;margin-bottom:4px;
+}
+.hstat-lbl{font-size:11px;color:var(--text3);letter-spacing:0.3px;}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;top:66px;z-index:90;
+  background:rgba(12,15,26,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:980px;margin:0 auto;
+  display:flex;padding:0 2rem;
+  overflow-x:auto;scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none;}
+.ntab{
+  padding:0 22px;height:52px;
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:400;color:var(--text3);
+  cursor:pointer;border:none;background:none;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;transition:all .2s;
+  font-family:'Outfit',sans-serif;
+}
+.ntab:hover{color:var(--text2);}
+.ntab.active{color:var(--gold2);border-bottom-color:var(--gold);font-weight:500;}
+.ntab-icon{font-size:15px;}
+
+/* ── MAIN ── */
+.main{
+  max-width:980px;margin:0 auto;
+  padding:2.5rem 2rem 5rem;
+  position:relative;z-index:1;
+}
+.sec{display:none;}
+.sec.active{display:block;animation:rise .3s ease;}
+@keyframes rise{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+.sec-head{margin-bottom:2rem;}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:600;
+  color:var(--text);margin-bottom:6px;
+  letter-spacing:-0.3px;
+}
+.sec-desc{font-size:14px;color:var(--text2);line-height:1.65;}
+
+/* ── CARDS ── */
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:1.75rem;
+  margin-bottom:1.25rem;
+  transition:border-color .2s;
+}
+.card:hover{border-color:var(--border2);}
+.clbl{
+  font-size:10px;font-weight:600;
+  text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--gold);margin-bottom:12px;
+  display:flex;align-items:center;gap:7px;
+}
+.clbl::before{
+  content:'';width:16px;height:1px;
+  background:var(--gold);display:inline-block;
+}
+
+/* ── QUICK CHIPS ── */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.25rem;}
+.chip{
+  background:var(--panel2);
+  border:1px solid var(--border2);
+  border-radius:20px;
+  padding:6px 14px;
+  font-size:12px;color:var(--text2);
+  cursor:pointer;transition:all .15s;
+  font-family:'Outfit',sans-serif;
+}
+.chip:hover{border-color:var(--gold);color:var(--gold2);background:var(--gold-dim);}
+
+/* ── INPUTS ── */
+.inp,.sel{
+  width:100%;
+  padding:11px 15px;
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-radius:var(--rs);
+  font-size:14px;font-family:'Outfit',sans-serif;
+  color:var(--text);
+  transition:border-color .15s,box-shadow .15s;
+}
+.inp:focus,.sel:focus{
+  outline:none;
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,151,58,0.12);
+}
+.inp::placeholder{color:var(--text3);}
+.ta{
+  width:100%;min-height:90px;resize:vertical;
+  padding:11px 15px;
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-radius:var(--rs);
+  font-size:14px;font-family:'Outfit',sans-serif;
+  color:var(--text);line-height:1.6;
+  transition:border-color .15s,box-shadow .15s;
+}
+.ta:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,58,0.12);}
+.ta::placeholder{color:var(--text3);}
+.sel{cursor:pointer;}
+.sel option{background:var(--bg3);}
+
+/* ── BUTTONS ── */
+.btnp{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  color:#0c0f1a;
+  border:none;border-radius:var(--rs);
+  padding:11px 24px;
+  font-size:13px;font-weight:600;
+  cursor:pointer;font-family:'Outfit',sans-serif;
+  transition:all .2s;
+  display:inline-flex;align-items:center;gap:8px;
+  letter-spacing:0.3px;
+  box-shadow:0 4px 16px rgba(201,151,58,0.25);
+}
+.btnp:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,151,58,0.35);}
+.btnp:active{transform:translateY(0);}
+.btnp:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+.btnp svg{width:14px;height:14px;transition:transform .2s;}
+.btnp:not(:disabled):hover svg{transform:translateX(3px);}
+
+.btns{
+  background:transparent;
+  color:var(--text2);
+  border:1px solid var(--border2);
+  border-radius:var(--rs);
+  padding:8px 16px;font-size:12px;
+  cursor:pointer;font-family:'Outfit',sans-serif;
+  transition:all .15s;
+}
+.btns:hover{border-color:var(--gold);color:var(--gold2);background:var(--gold-dim);}
+
+/* ── ANSWER BOX ── */
+.abox{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  border-radius:var(--rs);
+  padding:1.25rem 1.5rem;
+  font-size:14px;line-height:1.8;
+  color:var(--text);
+  white-space:pre-wrap;
+  margin-top:1.25rem;
+  display:none;
+}
+
+/* ── LOADING ── */
+.ldg{
+  display:none;align-items:center;gap:10px;
+  font-size:13px;color:var(--text3);
+  margin-top:14px;
+}
+.dots{display:flex;gap:4px;}
+.dot{
+  width:5px;height:5px;
+  background:var(--gold);border-radius:50%;
+  animation:bop 1.2s infinite;
+}
+.dot:nth-child(2){animation-delay:.2s;}
+.dot:nth-child(3){animation-delay:.4s;}
+@keyframes bop{0%,80%,100%{transform:scale(.45);opacity:.3;}40%{transform:scale(1);opacity:1;}}
+
+/* ── RIGHTS GRID ── */
+.rg{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:12px;margin-bottom:1.5rem;
+}
+.rt{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:1.25rem 1rem;
+  text-align:center;cursor:pointer;
+  transition:all .2s;
+}
+.rt:hover{border-color:var(--border2);transform:translateY(-2px);background:var(--panel2);}
+.rt.sel{border-color:var(--gold);background:var(--gold-dim);}
+.ri{font-size:28px;margin-bottom:10px;display:block;}
+.rt-title{font-size:13px;font-weight:500;color:var(--text);}
+.rt-sub{font-size:11px;color:var(--text3);margin-top:4px;}
+
+/* ── POLICY GRID ── */
+.pg{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-top:1.25rem;
+}
+@media(max-width:580px){.pg{grid-template-columns:1fr;}}
+.pc{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:1.25rem;
+}
+.pc-title{
+  font-size:10px;font-weight:600;
+  text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:7px;
+}
+.pc-title::before{content:'';width:10px;height:1px;display:inline-block;}
+.pc.ov{grid-column:1/-1;border-left:3px solid var(--gold);}
+.pc.ov .pc-title{color:var(--gold);}
+.pc.ov .pc-title::before{background:var(--gold);}
+.pc.bn{border-left:3px solid var(--teal);}
+.pc.bn .pc-title{color:var(--teal);}
+.pc.bn .pc-title::before{background:var(--teal);}
+.pc.cn{border-left:3px solid var(--red);}
+.pc.cn .pc-title{color:var(--red);}
+.pc.cn .pc-title::before{background:var(--red);}
+.pc.ac{grid-column:1/-1;border-left:3px solid var(--blue);}
+.pc.ac .pc-title{color:var(--blue);}
+.pc.ac .pc-title::before{background:var(--blue);}
+.pc-body{font-size:13px;color:var(--text2);line-height:1.7;}
+.pc-body ul{padding-left:1.1rem;}
+.pc-body li{margin-bottom:5px;}
+
+/* ── LETTER ── */
+.lout{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:2rem;
+  font-size:14px;line-height:1.95;
+  color:var(--text);
+  white-space:pre-wrap;
+  display:none;
+  margin-top:1.25rem;
+  font-family:'Outfit',sans-serif;
+}
+.lacts{display:none;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center;}
+.ok{font-size:12px;color:var(--teal);}
+
+/* ── GRID HELPERS ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:560px){.two-col{grid-template-columns:1fr;}}
+.row{display:flex;gap:10px;align-items:stretch;}
+.row .inp{flex:1;}
+
+/* ── FORM LABEL ── */
+.flbl{
+  font-size:12px;font-weight:500;
+  color:var(--text2);
+  display:block;margin-bottom:6px;
+}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);
+  padding:2rem;text-align:center;
+  color:var(--text3);font-size:11px;
+  letter-spacing:0.3px;
+  position:relative;z-index:1;
+}
+footer span{color:var(--gold);}
+
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="brand">
+    <div class="brand-shield">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0c0f1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+    </div>
+    <span class="brand-name">Civic<em>Lens</em> AI</span>
+  </div>
+  <div class="header-right">
+    <span class="badge badge-dim">AI Tool Challenge 2026</span>
+    <span class="badge badge-gold">SDG 16</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">OneEarth · Goldsmiths, University of London</div>
+  <h1 class="hero-h1">
+    Know Your Rights.<br/>
+    <em>Hold Power Accountable.</em>
+  </h1>
+  <p class="hero-p">AI-powered civic assistant that helps every citizen understand laws, exercise rights, and engage with governance — in plain language. No lawyers. No jargon. Free.</p>
+  <div class="hero-stats">
+    <div class="hstat">
+      <span class="hstat-num">4B+</span>
+      <span class="hstat-lbl">lack legal literacy</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-num">SDG 16</span>
+      <span class="hstat-lbl">justice for all</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-num">4</span>
+      <span class="hstat-lbl">civic tools</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-num">Free</span>
+      <span class="hstat-lbl">open access</span>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="ntab active" onclick="sw('ask',this)"><span class="ntab-icon">💬</span> Ask Anything</button>
+    <button class="ntab" onclick="sw('rights',this)"><span class="ntab-icon">⚖️</span> Know Your Rights</button>
+    <button class="ntab" onclick="sw('complaint',this)"><span class="ntab-icon">✉️</span> Draft Complaint</button>
+    <button class="ntab" onclick="sw('policy',this)"><span class="ntab-icon">📜</span> Policy Explainer</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ── ASK ── -->
+  <div id="ask" class="sec active">
+    <div class="sec-head">
+      <h2 class="sec-title">Ask a civic question</h2>
+      <p class="sec-desc">Get plain-language answers about your rights, laws, and government processes — no legal jargon.</p>
+    </div>
+    <div class="card">
+      <div class="clbl">Quick questions</div>
+      <div class="chips">
+        <div class="chip" onclick="setQ('What are my rights if I am arrested?')">Rights during arrest</div>
+        <div class="chip" onclick="setQ('How do I file an RTI application in India?')">How to file RTI</div>
+        <div class="chip" onclick="setQ('What should I do if my employer does not pay my salary?')">Unpaid salary</div>
+        <div class="chip" onclick="setQ('How can I access free legal aid in India?')">Free legal aid</div>
+        <div class="chip" onclick="setQ('What are my rights as a tenant in India?')">Tenant rights</div>
+        <div class="chip" onclick="setQ('How do I report police misconduct in India?')">Report misconduct</div>
+      </div>
+      <div class="clbl">Your question</div>
+      <textarea class="ta" id="ask-in" placeholder="Type any question about your rights, laws, government processes, or civic issues..." rows="3"></textarea>
+      <div style="margin-top:14px;">
+        <button class="btnp" id="ask-btn" onclick="doAsk()">
+          Get Answer
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div id="ask-ld" class="ldg"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span>CivicLens AI is analysing your question...</span></div>
+      <div id="ask-ans" class="abox"></div>
+    </div>
+  </div>
+
+  <!-- ── RIGHTS ── -->
+  <div id="rights" class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title">Know your rights</h2>
+      <p class="sec-desc">Select a topic to understand your fundamental rights — what they mean, how to use them, and what to do if they're violated.</p>
+    </div>
+    <div class="card">
+      <div class="clbl">Select a rights topic</div>
+      <div class="rg">
+        <div class="rt" onclick="doRights(this,'right to information under RTI Act 2005 India — filing, appeals, and exemptions')">
+          <span class="ri">📋</span><div class="rt-title">Right to Information</div><div class="rt-sub">RTI Act 2005</div>
+        </div>
+        <div class="rt" onclick="doRights(this,'right to education for children 6-14 years under Article 21A and RTE Act 2009 India')">
+          <span class="ri">📚</span><div class="rt-title">Right to Education</div><div class="rt-sub">Article 21A</div>
+        </div>
+        <div class="rt" onclick="doRights(this,'right to fair trial and legal representation under Articles 20 21 22 Indian Constitution')">
+          <span class="ri">⚖️</span><div class="rt-title">Fair Trial</div><div class="rt-sub">Articles 20–22</div>
+        </div>
+        <div class="rt" onclick="doRights(this,'freedom of speech and expression under Article 19 Indian Constitution — scope and limits')">
+          <span class="ri">🗣️</span><div class="rt-title">Free Speech</div><div class="rt-sub">Article 19</div>
+        </div>
+        <div class="rt" onclick="doRights(this,'labour rights in India — minimum wage, working hours, maternity benefits, workplace safety, redress')">
+          <span class="ri">🏗️</span><div class="rt-title">Labour Rights</div><div class="rt-sub">Labour Laws</div>
+        </div>
+        <div class="rt" onclick="doRights(this,'voting rights in India — how to register on electoral roll and what to do if name is missing')">
+          <span class="ri">🗳️</span><div class="rt-title">Voting Rights</div><div class="rt-sub">Representation Act</div>
+        </div>
+        <div class="rt" onclick="doRights(this,'right against discrimination under Articles 14 15 16 Indian Constitution — how to seek redress')">
+          <span class="ri">🤝</span><div class="rt-title">Anti-Discrimination</div><div class="rt-sub">Articles 14–16</div>
+        </div>
+        <div class="rt" onclick="doRights(this,'right to privacy in India after Puttaswamy judgment 2017 — digital privacy and data protection')">
+          <span class="ri">🔒</span><div class="rt-title">Right to Privacy</div><div class="rt-sub">Puttaswamy 2017</div>
+        </div>
+      </div>
+      <div id="rights-ld" class="ldg"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span>Fetching your rights explanation...</span></div>
+      <div id="rights-ans" class="abox"></div>
+    </div>
+  </div>
+
+  <!-- ── COMPLAINT ── -->
+  <div id="complaint" class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title">Draft a complaint letter</h2>
+      <p class="sec-desc">Generate a formal, professional complaint letter to any government authority in seconds.</p>
+    </div>
+    <div class="card">
+      <div class="clbl">Your details</div>
+      <div class="two-col" style="margin-bottom:14px;">
+        <div>
+          <label class="flbl">Full name</label>
+          <input class="inp" id="c-name" placeholder="e.g. Pranav Tank"/>
+        </div>
+        <div>
+          <label class="flbl">City / District</label>
+          <input class="inp" id="c-city" placeholder="e.g. Morvi, Gujarat"/>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label class="flbl">Authority to complain to</label>
+        <select class="sel" id="c-auth">
+          <option>District Collector</option>
+          <option>Municipal Corporation Commissioner</option>
+          <option>Superintendent of Police</option>
+          <option>National Human Rights Commission (NHRC)</option>
+          <option>Labour Commissioner</option>
+          <option>District Consumer Forum</option>
+          <option>Central Vigilance Commission</option>
+          <option>State Information Commissioner</option>
+        </select>
+      </div>
+      <div>
+        <label class="flbl">Describe your issue</label>
+        <textarea class="ta" id="c-issue" placeholder="Describe what happened, when it happened, and what action you want. Be as specific as possible..."></textarea>
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btnp" id="c-btn" onclick="doComplaint()">
+          Generate Letter
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div id="c-ld" class="ldg"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span>Drafting your complaint letter...</span></div>
+    </div>
+    <div id="c-out" class="lout"></div>
+    <div id="c-acts" class="lacts">
+      <button class="btns" onclick="copyLetter()">📋 Copy Letter</button>
+      <button class="btns" onclick="downloadLetter()">⬇️ Download .txt</button>
+      <span id="c-ok" class="ok hidden">✓ Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- ── POLICY ── -->
+  <div id="policy" class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title">Policy explainer</h2>
+      <p class="sec-desc">Enter any government policy or law — get a structured breakdown of what it means, its benefits, concerns, and what you can do as a citizen.</p>
+    </div>
+    <div class="card">
+      <div class="clbl">Popular policies</div>
+      <div class="chips">
+        <div class="chip" onclick="setPolicy('MGNREGA')">MGNREGA</div>
+        <div class="chip" onclick="setPolicy('Right to Information Act 2005')">RTI Act</div>
+        <div class="chip" onclick="setPolicy('New Education Policy 2020')">NEP 2020</div>
+        <div class="chip" onclick="setPolicy('CAA 2019')">CAA 2019</div>
+        <div class="chip" onclick="setPolicy('Digital Personal Data Protection Act 2023')">DPDP Act</div>
+        <div class="chip" onclick="setPolicy('PM Kisan Samman Nidhi')">PM Kisan</div>
+      </div>
+      <div class="clbl">Enter a policy or law</div>
+      <div class="row">
+        <input class="inp" id="p-in" placeholder="e.g. MGNREGA, CAA 2019, New Education Policy, Digital India..."/>
+        <button class="btnp" id="p-btn" onclick="doPolicy()">
+          Explain
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div id="p-ld" class="ldg"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span>Analysing the policy...</span></div>
+    </div>
+    <div id="p-result" class="pg hidden"></div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  Built for the <span>AI Tool Development Challenge 2026 · OneEarth</span> ·
+  Goldsmiths, University of London · <span>SDG 16: Peace, Justice &amp; Strong Institutions</span>
+</footer>
+
+<script>
+const API = "https://api.anthropic.com/v1/messages";
+const MODEL = "claude-sonnet-4-20250514";
+
+async function claude(system, user) {
+  const res = await fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: MODEL,
+      max_tokens: 1000,
+      system,
+      messages: [{ role: "user", content: user }]
+    })
+  });
+  const data = await res.json();
+  return data.content?.map(b => b.text || "").join("") || "Unable to get a response. Please try again.";
+}
+
+function sw(id, el) {
+  document.querySelectorAll(".sec").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".ntab").forEach(t => t.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  el.classList.add("active");
+}
+
+function setQ(q) { document.getElementById("ask-in").value = q; }
+function setPolicy(p) { document.getElementById("p-in").value = p; }
+
+async function doAsk() {
+  const q = document.getElementById("ask-in").value.trim();
+  if (!q) return;
+  const btn = document.getElementById("ask-btn");
+  const ld  = document.getElementById("ask-ld");
+  const ans = document.getElementById("ask-ans");
+  btn.disabled = true;
+  ld.style.display = "flex";
+  ans.style.display = "none";
+  const sys = `You are CivicLens AI, a civic rights assistant for Indian citizens. Always respond in clear, simple English — no legal jargon. Be factual, empowering, and practical. Reference specific Indian laws, constitutional articles, or Acts where relevant. Structure your answer clearly. Keep it under 220 words.`;
+  const text = await claude(sys, q);
+  ans.textContent = text;
+  ans.style.display = "block";
+  ld.style.display = "none";
+  btn.disabled = false;
+}
+
+async function doRights(tile, topic) {
+  document.querySelectorAll(".rt").forEach(t => t.classList.remove("sel"));
+  tile.classList.add("sel");
+  const ld  = document.getElementById("rights-ld");
+  const ans = document.getElementById("rights-ans");
+  ld.style.display = "flex";
+  ans.style.display = "none";
+  const sys = `You are CivicLens AI. Explain the given Indian citizen right in plain, simple language. Use this structure:\n\n1. What this right means (2-3 sentences)\n2. Who it applies to\n3. How to exercise it (practical steps)\n4. What to do if it is violated\n\nMax 200 words. No jargon. Be empowering.`;
+  const text = await claude(sys, `Explain the ${topic}`);
+  ans.textContent = text;
+  ans.style.display = "block";
+  ld.style.display = "none";
+}
+
+async function doComplaint() {
+  const name  = document.getElementById("c-name").value.trim() || "The Complainant";
+  const city  = document.getElementById("c-city").value.trim() || "India";
+  const auth  = document.getElementById("c-auth").value;
+  const issue = document.getElementById("c-issue").value.trim();
+  if (!issue) { alert("Please describe your issue first."); return; }
+  const btn  = document.getElementById("c-btn");
+  const ld   = document.getElementById("c-ld");
+  const out  = document.getElementById("c-out");
+  const acts = document.getElementById("c-acts");
+  btn.disabled = true;
+  ld.style.display = "flex";
+  out.style.display = "none";
+  acts.style.display = "none";
+  const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  const sys = `You are CivicLens AI. Write a formal, professional Indian complaint letter. Follow standard Indian formal letter format: Date, Subject line, Salutation (Respected Sir/Madam), body paragraphs describing the issue clearly with relevant legal references if applicable, a clear specific request for action, and closing with "Yours faithfully" followed by the complainant's name. Keep it under 280 words. Be formal but clear.`;
+  const letter = await claude(sys, `Write a formal complaint letter:\n- From: ${name}, ${city}\n- To: The ${auth}\n- Issue: ${issue}\n- Date: ${today}`);
+  out.textContent = letter;
+  out.style.display = "block";
+  acts.style.display = "flex";
+  ld.style.display = "none";
+  btn.disabled = false;
+}
+
+function copyLetter() {
+  const text = document.getElementById("c-out").textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const ok = document.getElementById("c-ok");
+    ok.classList.remove("hidden");
+    setTimeout(() => ok.classList.add("hidden"), 2500);
+  });
+}
+
+function downloadLetter() {
+  const text = document.getElementById("c-out").textContent;
+  const a = document.createElement("a");
+  a.href = "data:text/plain;charset=utf-8," + encodeURIComponent(text);
+  a.download = "complaint_letter.txt";
+  a.click();
+}
+
+async function doPolicy() {
+  const p = document.getElementById("p-in").value.trim();
+  if (!p) return;
+  const btn    = document.getElementById("p-btn");
+  const ld     = document.getElementById("p-ld");
+  const result = document.getElementById("p-result");
+  btn.disabled = true;
+  ld.style.display = "flex";
+  result.classList.add("hidden");
+  const sys = `You are CivicLens AI. When given a government policy or law name, respond ONLY with a valid JSON object — no markdown, no backticks, no extra text. Use exactly these keys:
+- "summary": 2-sentence plain English overview
+- "benefits": array of exactly 3 benefit strings (under 20 words each)
+- "concerns": array of exactly 3 concern/criticism strings (under 20 words each)
+- "actions": array of exactly 3 actionable steps for citizens (under 20 words each)`;
+  const raw = await claude(sys, `Explain the policy: ${p}`);
+  try {
+    const data = JSON.parse(raw.replace(/```json|```/g, "").trim());
+    result.innerHTML = `
+      <div class="pc ov">
+        <div class="pc-title">What is it?</div>
+        <div class="pc-body">${data.summary}</div>
+      </div>
+      <div class="pc bn">
+        <div class="pc-title">Benefits</div>
+        <div class="pc-body"><ul>${data.benefits.map(b => `<li>${b}</li>`).join("")}</ul></div>
+      </div>
+      <div class="pc cn">
+        <div class="pc-title">Concerns</div>
+        <div class="pc-body"><ul>${data.concerns.map(c => `<li>${c}</li>`).join("")}</ul></div>
+      </div>
+      <div class="pc ac">
+        <div class="pc-title">What can you do?</div>
+        <div class="pc-body"><ul>${data.actions.map(a => `<li>${a}</li>`).join("")}</ul></div>
+      </div>`;
+    result.classList.remove("hidden");
+  } catch (e) {
+    result.innerHTML = `<div class="pc ov"><div class="pc-body">${raw}</div></div>`;
+    result.classList.remove("hidden");
+  }
+  ld.style.display = "none";
+  btn.disabled = false;
+}
+
+document.getElementById("ask-in").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) doAsk();
+});
+document.getElementById("p-in").addEventListener("keydown", e => {
+  if (e.key === "Enter") doPolicy();
+});
+</script>
+</body>
+</html>
